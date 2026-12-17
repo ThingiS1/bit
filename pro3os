@@ -1,0 +1,11 @@
+Program 3
+
+#!/bin/bash
+echo "Running Processes:"
+ps aux | head
+echo "System Monitoring:"
+top -bn1 | head
+echo "Memory Usage:"
+free -h
+echo "Disk Usage:"
+df -h
