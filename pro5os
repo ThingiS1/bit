@@ -1,0 +1,13 @@
+program 5 
+
+import threading
+def display():
+    print("Thread is running")
+t = threading.Thread(target=display)
+t.start()
+t.join()
+print("Main thread completed")
+
+Output
+Thread is running
+Main thread completed
