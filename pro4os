@@ -1,0 +1,23 @@
+Program (Python)
+import os
+# Create a pipe
+read_fd, write_fd = os.pipe()
+# Create child process
+pid = os.fork()
+if pid > 0:
+    # Parent process
+    os.close(read_fd)
+    message = "Hello Child Process!"
+    os.write(write_fd, message.encode())
+    print("Parent: Message sent to child")
+    os.close(write_fd)
+    os.wait()
+else:
+    # Child process
+    os.close(write_fd)
+    data = os.read(read_fd, 100)
+    print("Child: Message received:", data.decode())
+    os.close(read_fd)
+output:
+ Parent: Message sent to child
+Child: Message received: Hello Child Process!
